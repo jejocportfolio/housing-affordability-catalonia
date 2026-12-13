@@ -1,3 +1,4 @@
+
 CREATE DATABASE IF NOT EXISTS housing_affordability;
 
 USE housing_affordability;
@@ -129,7 +130,8 @@ CREATE TABLE IF NOT EXISTS mortgages_by_year (
 );
 
 -- Metrics table
-CREATE TABLE metricas_municipales_completo (
+
+CREATE TABLE IF NOT EXISTS metricas_municipales_completo (
     municipality_code VARCHAR(10) NOT NULL,
     municipality VARCHAR(100),
     year SMALLINT NOT NULL,
@@ -148,8 +150,9 @@ CREATE TABLE metricas_municipales_completo (
 );
 
 
--- Insert data to the tables. 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/analysis_universe.csv'
+-- Insert data to the tables.
+
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/analysis_universe.csv'
 INTO TABLE analysis_universe
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -163,7 +166,7 @@ IGNORE 1 ROWS
     municipality_code_habitatge
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/population_analysis.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/population_analysis.csv'
 INTO TABLE population_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -176,7 +179,7 @@ IGNORE 1 ROWS
     population
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/sales_analysis.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/sales_analysis.csv'
 INTO TABLE sales_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -203,7 +206,7 @@ IGNORE 1 ROWS
     municipality
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/rent_analysis.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/rent_analysis.csv'
 INTO TABLE rent_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -217,7 +220,8 @@ IGNORE 1 ROWS
     municipality_code_source,
     year
 );
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/income_analysis.csv'
+
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/income_analysis.csv'
 INTO TABLE income_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -232,7 +236,7 @@ IGNORE 1 ROWS
     income_index_catalonia
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/activity_analysis.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/activity_analysis.csv'
 INTO TABLE activity_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -247,7 +251,7 @@ IGNORE 1 ROWS
     PO_ACTT
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/demographic_analysis.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/demographic_analysis.csv'
 INTO TABLE demographic_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -266,7 +270,7 @@ IGNORE 1 ROWS
 
 TRUNCATE TABLE contracts_by_year;
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/distance_analysis.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/distance_analysis.csv'
 INTO TABLE distance_analysis
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -281,7 +285,7 @@ IGNORE 1 ROWS
     distance_to_lleida_km
 );
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/contracts_by_year.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/contracts_by_year.csv'
 INTO TABLE contracts_by_year
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -301,7 +305,7 @@ END;
 
 TRUNCATE TABLE mortgages_by_year;
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/mortgages_by_year.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/mortgages_by_year.csv'
 INTO TABLE mortgages_by_year
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -327,7 +331,7 @@ ALTER TABLE metricas_municipales_completo
 
 TRUNCATE TABLE metricas_municipales_completo;
 
-LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/Ironhack/Final Project/Clean_data/metricas_affordability_csv/metricas_municipales_completo.csv'
+LOAD DATA LOCAL INFILE 'C:/Users/jejoc/Desktop/portafolio/jejc_github/housing-affordability-catalonia/data/processed/metricas_affordability_csv/metricas_municipales_completo.csv'
 INTO TABLE metricas_municipales_completo
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -350,4 +354,6 @@ IGNORE 1 ROWS
     effort_purchase_pct
 );
 
-SHOW TABLES;
+USE housing_affordability;
+
+CREATE SCHEMA `housing_project_schema` DEFAULT CHARACTER SET utf8mb4;
